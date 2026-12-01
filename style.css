@@ -5,10 +5,19 @@
     border-radius: 100%;
     background-image: url(istockphoto-517109442-612x612.jpg);
     background-position: center;
-}
+    position:relative;
+    top: 20px;
 
+
+}
+#reset{
+    right: 50vw;
+    top: 20vh;
+    width: 200px;
+    height: 200px;
+}
 #upgrade {
-    right: -40vw;
+    right: 50vw;
     top: 20vh;
     width: 200px;
     height: 200px;
@@ -40,10 +49,10 @@ div {
     display: grid;
     grid-template-rows: auto auto;
     grid-gap: 5px;
-    right: -40vw;
     top: 20vh;
     width: 200px;
     height: 200px;
+    margin-left: auto;
 }
 
 
