@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <title>page</title>
     <link rel="styleSheet" type="text/css" href="style.css">
+    <script src="script.js"></script>
 </head>
 
 <body>
@@ -13,17 +14,17 @@
             <th colspan="2">Cookie Clicker</th>
         </tr>
         <tr>
-            <td>Cookies: 0</td>
+            <td id="changeNumber">Cookies: 0</td>
             <td>Upgrades</td>
         </tr>
         <tr>
             <td rowspan="3">
-                <button id="fat" onclick="">
+                <button id="fat" onclick="updateCookies()">
                     <img src="cookie.png" id="cookie">
                 </button>
             </td>
             <td>
-                <button>Upgrade 1</button>
+                <button onclick="input1()" id="up1">Cost: 25</button>
             </td>
         </tr>
         <tr>
