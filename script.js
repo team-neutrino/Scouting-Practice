@@ -1,17 +1,19 @@
-var buttonValue = 45;
+var buttonValue = 40;
 var insufficientMoney = "Not enough money";
 var clicksPerClick = 1;
-var basicUpgradeMultiplier = 1.3;
+var basicCPCUpgradeMultiplier = 1.3;
+var basicCPSUpgradeMultiplier = 1.08;
 var basicUpgradeCost = 50;
 var betterUpgradeCost = 1000;
 var costDisplay = "Cost: "
 var clicksPerSecond = 0;
-var clicksPerSecondCost = 60;
+var clicksPerSecondCost = 45;
+var betterClicksPerSecondCost = 950;
 const greaterClicksPerSecond = setInterval(() => {
     let button = document.getElementById("mainButton");
     if (clicksPerSecond > 0) {
-    buttonValue += 0.1 * clicksPerSecond;
-    button.textContent = Math.round(buttonValue*10)/10;
+        buttonValue += 0.1 * clicksPerSecond;
+        button.textContent = Math.round(buttonValue * 10) / 10;
     }
 }, 100);
 
@@ -35,16 +37,16 @@ function basicUpgrade() {
         button.textContent = insufficientMoney;
         button.disabled = true;
         setTimeout(() => {
-        button.textContent = "Basic Upgrade";
-        button.disabled = false;
+            button.textContent = "Basic Upgrade";
+            button.disabled = false;
         }
-    ,1000);
+            , 1000);
     }
     else {
         buttonValue = buttonValue - basicUpgradeCost;
         mainButton.textContent = buttonValue;
         clicksPerClick = clicksPerClick + 1;
-        basicUpgradeCost = Math.floor(basicUpgradeCost * basicUpgradeMultiplier);
+        basicUpgradeCost = Math.floor(basicUpgradeCost * basicCPCUpgradeMultiplier);
         text.textContent = costDisplay + Math.floor(basicUpgradeCost);
     }
 }
@@ -52,27 +54,64 @@ function basicUpgrade() {
 function betterUpgrade() {
     let button = document.getElementById("betterUpgradeButton");
     let text = document.getElementById("betterUpgradeCost")
-}
-
-    function clicksPerSecondUpgrade() {
-        let button = document.getElementById("clicksPerSecondButton");
-        let text = document.getElementById("clicksPerSecondCost");
-        if (buttonValue < clicksPerSecondCost) {
+    if (buttonValue < betterUpgradeCost) {
         button.textContent = insufficientMoney;
         button.disabled = true;
         setTimeout(() => {
-        button.textContent = "Clicks Per Second Upgrade";
-        button.disabled = false;
+            button.textContent = "Better Upgrade";
+            button.disabled = false;
         }
-    ,1000);
+            , 1000);
+    }
+    else {
+        buttonValue = buttonValue - betterUpgradeCost;
+        mainButton.textContent = buttonValue;
+        clicksPerClick = clicksPerClick + 5;
+        betterUpgradeCost = Math.floor(betterUpgradeCost * basicCPCUpgradeMultiplier);
+        text.textContent = costDisplay + Math.floor(betterUpgradeCost);
+    }
+}
+
+function clicksPerSecondUpgrade() {
+    let button = document.getElementById("clicksPerSecondButton");
+    let text = document.getElementById("clicksPerSecondCost");
+    if (buttonValue < clicksPerSecondCost) {
+        button.textContent = insufficientMoney;
+        button.disabled = true;
+        setTimeout(() => {
+            button.textContent = "Clicks Per Second Upgrade";
+            button.disabled = false;
+        }
+            , 1000);
     }
     else {
         buttonValue = buttonValue - clicksPerSecondCost;
         mainButton.textContent = buttonValue;
         clicksPerSecond = clicksPerSecond + 1;
-        clicksPerSecondCost = Math.floor(clicksPerSecondCost * basicUpgradeMultiplier);
+        clicksPerSecondCost = Math.floor(clicksPerSecondCost * basicCPSUpgradeMultiplier);
         text.textContent = costDisplay + Math.floor(clicksPerSecondCost);
     }
-    
-    
+
+
+}
+
+function betterClicksPerSecondUpgrade() {
+    let button = document.getElementById("betterClicksPerSecondButton");
+    let text = document.getElementById("betterClicksPerSecondCost");
+    if (buttonValue < betterClicksPerSecondCost) {
+        button.textContent = insufficientMoney;
+        button.disabled = true;
+        setTimeout(() => {
+            button.textContent = "CPS+";
+            button.disabled = false;
+        }
+            , 1000);
+    }
+    else {
+        buttonValue = buttonValue - betterClicksPerSecondCost;
+        mainButton.textContent = buttonValue;
+        clicksPerSecond = clicksPerSecond + 10;
+        betterClicksPerSecondCost = Math.floor(betterClicksPerSecondCost * basicCPSUpgradeMultiplier);
+        text.textContent = costDisplay + Math.floor(betterClicksPerSecondCost);
+    }
 }
