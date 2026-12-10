@@ -19,6 +19,12 @@ td {
     width: 50vw;
 }
 
+button {
+    height: 20vh;
+    width: 15vw;
+    font-size: 25px;
+}
+
 #fat {
     height: 20vh;
     width: 10vw;
