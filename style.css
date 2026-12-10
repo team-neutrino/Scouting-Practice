@@ -1,24 +1,35 @@
-
 #cookie {
     width: 100;
     aspect-ratio: 1;
     border-radius: 100%;
     background-image: url(istockphoto-517109442-612x612.jpg);
     background-position: center;
-    position:relative;
+    position: relative;
     top: 20px;
 
 
 }
-#reset{
-    right: 50vw;
-    top: 20vh;
+
+#resetzero {
+    position: absolute;
+    right: -40vw;
+    top: 1vh;
     width: 200px;
     height: 200px;
 }
+
+#resetclicker {
+    position: absolute;
+    right: -40vw;
+    top: 60vh;
+    width: 200px;
+    height: 200px;
+}
+
 #upgrade {
-    right: 50vw;
-    top: 20vh;
+    position: absolute;
+    right: -40vw;
+    top: 30.5vh;
     width: 200px;
     height: 200px;
 }
