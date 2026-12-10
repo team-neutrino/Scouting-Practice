@@ -64,7 +64,7 @@
         document.addEventListener('click', () => {
             // 1. Create the wizard element
             const wizard = document.createElement('div');
-            wizard.textContent = '🧙‍♂️';
+            wizard.textContent = '🫪';
             wizard.classList.add('wizard');
 
             // 2. Calculate a random X and Y position within the visible window
@@ -84,9 +84,6 @@
         <tr>
             <th id="myHeading">COOKIE CLICKER!</th>
         </tr>
-        <tr>
-            <th id = instructions>click the smallest cookie first</th>
-        </tr>
         <tr id=theRow>
             <td>
                 <button id=button onclick="ifClicked('taco bell')"></button>
@@ -102,7 +99,10 @@
                 <p id="text"></p>
             </td>
         </tr>
-        <div>🧙‍♂️</div>
+        <div>🧙‍♂️ 🧙 🧙‍♂️ 🧙 🧙‍♂️ 🧙 🧙‍♂️ 🧙 🧙‍♂️ 🧙 🧙‍♂️ 🧙 🧙‍♂️ 🧙 🧙‍♂️ 🧙 🧙‍♂️ 🧙
+            🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️
+            🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️ 🧙‍♂️
+        </div>
         <script>
             const headers = document.querySelectorAll('th');
             const colors = ['crimson', 'Purple', 'SeaGreen', 'fuchsia', 'hot pink', 'orange', 'royalblue'];
@@ -115,7 +115,7 @@
                 index = (index + 1) % colors.length;
             }, 1000);
         </script>
-        <div id="wizard" aria-hidden="true">🧙‍♂️💨</div>
+        <div id="wizard" aria-hidden="true">🐸</div>
 
         <script>
             const wizard = document.getElementById('wizard');
@@ -151,60 +151,63 @@
             animateWizard();
         </script>
         <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      overflow: hidden; /* Prevents scrollbars when the fly nears the edge */
-      background-color: #f4f4f9;
-    }
+            body {
+                margin: 0;
+                height: 100vh;
+                overflow: hidden;
+                /* Prevents scrollbars when the fly nears the edge */
+                background-color: #f4f4f9;
+            }
 
-    #fly {
-      position: fixed;
-      font-size: 2rem;
-      pointer-events: none; /* Lets users click through the fly */
-      user-select: none;
-      /* Smoothly animates position and rotation changes */
-      transition: transform 0.8s ease-in-out; 
-      z-index: 9999;
-    }
-  </style>
-</head>
-<body>
+            #fly {
+                position: fixed;
+                font-size: 2rem;
+                pointer-events: none;
+                /* Lets users click through the fly */
+                user-select: none;
+                /* Smoothly animates position and rotation changes */
+                transition: transform 0.8s ease-in-out;
+                z-index: 9999;
+            }
+        </style>
+        </head>
 
-  <div id="fly">🪰</div>
+        <body>
 
-  <script>
-    const fly = document.getElementById('fly');
-    
-    // Start near the center of the screen
-    let currentX = window.innerWidth / 2;
-    let currentY = window.innerHeight / 2;
+            <div id="fly">🪰</div>
 
-    function buzzAround() {
-      // Pick a random spot within the viewport (with a 50px buffer from edges)
-      const nextX = Math.random() * (window.innerWidth - 50);
-      const nextY = Math.random() * (window.innerHeight - 50);
+            <script>
+                const fly = document.getElementById('fly');
 
-      // Calculate the angle so the fly faces the direction it's moving
-      const deltaX = nextX - currentX;
-      const deltaY = nextY - currentY;
-      const angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI) + 90;
+                // Start near the center of the screen
+                let currentX = window.innerWidth / 2;
+                let currentY = window.innerHeight / 2;
 
-      // Apply the new position and rotation
-      fly.style.transform = `translate(${nextX}px, ${nextY}px) rotate(${angle}deg)`;
+                function buzzAround() {
+                    // Pick a random spot within the viewport (with a 50px buffer from edges)
+                    const nextX = Math.random() * (window.innerWidth - 50);
+                    const nextY = Math.random() * (window.innerHeight - 50);
 
-      // Save current coordinates for the next calculation
-      currentX = nextX;
-      currentY = nextY;
+                    // Calculate the angle so the fly faces the direction it's moving
+                    const deltaX = nextX - currentX;
+                    const deltaY = nextY - currentY;
+                    const angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI) + 90;
 
-      // Schedule the next movement at a random interval (between 300ms and 900ms)
-      const nextMoveDelay = Math.random() * 600 + 300;
-      setTimeout(buzzAround, nextMoveDelay);
-    }
+                    // Apply the new position and rotation
+                    fly.style.transform = `translate(${nextX}px, ${nextY}px) rotate(${angle}deg)`;
 
-    // Start the animation
-    buzzAround();
-  </script>
+                    // Save current coordinates for the next calculation
+                    currentX = nextX;
+                    currentY = nextY;
+
+                    // Schedule the next movement at a random interval (between 300ms and 900ms)
+                    const nextMoveDelay = Math.random() * 600 + 300;
+                    setTimeout(buzzAround, nextMoveDelay);
+                }
+
+                // Start the animation
+                buzzAround();
+            </script>
 
     </table>
 </body>

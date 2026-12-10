@@ -1,8 +1,6 @@
 var click1 = 0;
 var perClick = 1;
 
-console.log("things");
-
 function myFunction(value) {
     let button = document.getElementById("button1");
     console.log(value);
