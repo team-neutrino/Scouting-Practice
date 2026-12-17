@@ -36,6 +36,12 @@ button:hover {
     padding: 10px;
 }
 
+#betterClicksPerSecondCost {
+    font-size: 18px;
+    border: 1px solid black;
+    padding: 10px;
+}
+
 #basicUpgradeCost {
     font-size: 18px;
     border: 1px solid black;

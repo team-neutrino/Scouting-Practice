@@ -1,8 +1,6 @@
-var buttonValue = 40;
+var buttonValue = 0;
 var insufficientMoney = "Not enough money";
 var clicksPerClick = 1;
-var basicCPCUpgradeMultiplier = 1.3;
-var basicCPSUpgradeMultiplier = 1.08;
 var basicUpgradeCost = 50;
 var betterUpgradeCost = 1000;
 var costDisplay = "Cost: "
@@ -14,6 +12,7 @@ const greaterClicksPerSecond = setInterval(() => {
     if (clicksPerSecond > 0) {
         buttonValue += 0.1 * clicksPerSecond;
         button.textContent = Math.round(buttonValue * 10) / 10;
+        changeValue();
     }
 }, 100);
 
@@ -46,7 +45,7 @@ function basicUpgrade() {
         buttonValue = buttonValue - basicUpgradeCost;
         mainButton.textContent = buttonValue;
         clicksPerClick = clicksPerClick + 1;
-        basicUpgradeCost = Math.floor(basicUpgradeCost * basicCPCUpgradeMultiplier);
+        basicUpgradeCost = Math.floor(basicUpgradeCost * 1.3);
         text.textContent = costDisplay + Math.floor(basicUpgradeCost);
     }
 }
@@ -67,7 +66,7 @@ function betterUpgrade() {
         buttonValue = buttonValue - betterUpgradeCost;
         mainButton.textContent = buttonValue;
         clicksPerClick = clicksPerClick + 5;
-        betterUpgradeCost = Math.floor(betterUpgradeCost * basicCPCUpgradeMultiplier);
+        betterUpgradeCost = Math.floor(betterUpgradeCost * 1.3);
         text.textContent = costDisplay + Math.floor(betterUpgradeCost);
     }
 }
@@ -88,7 +87,7 @@ function clicksPerSecondUpgrade() {
         buttonValue = buttonValue - clicksPerSecondCost;
         mainButton.textContent = buttonValue;
         clicksPerSecond = clicksPerSecond + 1;
-        clicksPerSecondCost = Math.floor(clicksPerSecondCost * basicCPSUpgradeMultiplier);
+        clicksPerSecondCost = Math.floor(clicksPerSecondCost * 1.08);
         text.textContent = costDisplay + Math.floor(clicksPerSecondCost);
     }
 
@@ -111,7 +110,7 @@ function betterClicksPerSecondUpgrade() {
         buttonValue = buttonValue - betterClicksPerSecondCost;
         mainButton.textContent = buttonValue;
         clicksPerSecond = clicksPerSecond + 10;
-        betterClicksPerSecondCost = Math.floor(betterClicksPerSecondCost * basicCPSUpgradeMultiplier);
+        betterClicksPerSecondCost = Math.floor(betterClicksPerSecondCost * 1.05);
         text.textContent = costDisplay + Math.floor(betterClicksPerSecondCost);
     }
 }
