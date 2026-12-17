@@ -1,9 +1,11 @@
-var cookies = 100;
+var cookies = 249;
 var cookiesPerClick = 1;
 var cookiesPerSec = 0;
 var upgrade1 = 25;
 var upgrade2 = 49;
+var upgrade3 = 250;
 var seconds;
+var quotes = ["Not enough cookies", "Broke boy", "Get back to baking", "More cookies required", "Mas cookies"];
 
 function updateCookies() {
     cookies += cookiesPerClick;
@@ -18,6 +20,7 @@ function input1() {
         upgrade1 = Math.floor(upgrade1 * 1.25);
         document.getElementById("up1").textContent = "Cost: " + upgrade1;
     }
+    pickQuote();
 }
 
 function input2() {
@@ -33,4 +36,22 @@ function input2() {
             document.getElementById("changeNumber").textContent = "Cookies: " + cookies;
         }, 1000 / cookiesPerSec);
     }
+    pickQuote();
+}
+
+function input3() {
+    if (cookies >= upgrade3) {
+        cookies -= upgrade3;
+        document.getElementById("changeNumber").textContent = "Cookies: " + cookies;
+        cookiesPerClick *= 2;
+        upgrade3 = Math.floor(upgrade3 * 5);
+        document.getElementById("up3").textContent = "Cost: " + upgrade3;
+    }
+    pickQuote();
+}
+
+function pickQuote() {
+    var randomNumber = Math.floor(Math.random());
+    document.getElementById("quote").textContent = quotes[randomNumber];
+    console.log(randomNumber);
 }
